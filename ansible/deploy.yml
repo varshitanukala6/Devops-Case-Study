@@ -1,0 +1,19 @@
+- hosts: web
+  become: yes
+  tasks:
+    - name: Install Docker
+      yum:
+        name: docker
+        state: present
+
+    - name: Start Docker
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Pull Docker image
+      command: docker pull yourdockerhubusername/devops-nodejs:latest
+
+    - name: Run container
+      command: docker run -d -p 80:3000 yourdockerhubusername/devops-nodejs:latest
